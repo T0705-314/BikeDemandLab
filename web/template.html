@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>站在周一，预测未来七天骑行量 · T0705-314</title>
+<meta name="description" content="固定周一预测时点，比较岭回归与两条朴素基线在 52 周的误差。">
+<style>
+__STYLE__
+</style>
+</head>
+<body>
+<div class="shell">
+<nav aria-label="作品导航">
+  <a class="home" href="https://t0705-314.github.io/T0705-314/"><svg aria-hidden="true" viewBox="0 0 20 20" class="logo"><path d="M0 11h5v8H0zM7 5h5v14H7zM14 0h5v19h-5z"/></svg><span class="id">T0705-314</span> 作品集</a>
+  <div><a href="https://github.com/T0705-314/BikeDemandLab/tree/main/results">结果表 ↗</a><a href="https://github.com/T0705-314/BikeDemandLab">源代码 ↗</a></div>
+</nav>
+<header><p class="kicker">02 &nbsp;/&nbsp; Demand forecasting &nbsp; + &nbsp; Python</p>
+<h1>周一排班时，能预估一周的骑行量吗？</h1>
+<p>在华盛顿共享单车的历史记录上，每周一用截至上周日的骑行量和已知日历，一次预测未来 7 天。切换基准，看模型在哪些周有用、哪些周会失手。</p>
+</header>
+<main>
+<div class="tools"><label for="base">岭回归的对照基准</label>
+<select id="base"><option value="four_weeks">近四周同一星期几的均值</option><option value="last_week">上周同一天</option></select></div>
+<div class="metrics" id="summary" aria-live="polite"></div>
+<section class="feature">
+ <div class="line"><h2>52 周里，哪些周预测得更准？</h2>
+ <div class="legend"><span style="--sample:var(--accent)">岭回归更准</span><span style="--sample:var(--old)">基准更准</span></div></div>
+ <p>每根柱代表一周。纵轴为基准日均绝对误差减去岭回归日均绝对误差，单位为次。点选柱子查看当周。</p>
+ <figure class="fig"><div id="chart"></div><figcaption id="graphNote"></figcaption></figure>
+ <div class="line focus">
+   <label>查看周次　<select id="week"></select></label>
+   <div class="tabs" role="group" aria-label="定位特殊周次">
+    <button id="best">改善最多</button><button id="worst">落后最多</button><button id="outlier">极端误差</button>
+   </div>
+ </div>
+ <p id="comment" aria-live="polite"></p>
+ <div class="scroll"><table><thead><tr><th>日期</th><th>实际骑行量</th><th>岭回归</th><th>基准预测</th><th>岭回归绝对误差</th></tr></thead><tbody id="days"></tbody></table></div>
+</section>
+<div class="tip"><strong>最大误差发生在 10 月 29 日。</strong> 当天记录仅 22 次，岭回归预测约 6,403 次。日历和历史订单难以覆盖突发变化。若用于排班，可另设停运和极端天气的人工复核流程，保留原始误差来评估模型。</div>
+<section>
+ <h2>全年平均误差和尾部风险</h2>
+ <div class="scroll"><table><thead><tr><th>预测方法</th><th>MAE（次）</th><th>WAPE</th><th>平均偏差（次）</th><th>绝对误差 P90（次）</th></tr></thead><tbody id="scores"></tbody></table></div>
+ <p class="note">MAE 是每天预测值与实际值之差的绝对值均值。WAPE 是绝对误差之和除以总骑行量。平均偏差为预测减实际，正数表示整体高估。P90 描述约九成日期的误差上限。</p>
+</section>
+<section class="grid">
+ <div><h3>每周重新训练</h3><p>从 2011 年的完整周开始积累样本，2012 年 1 月 2 日至 12 月 30 日评估 52 周。每周滚动加入已发生的记录，重新计算标准化参数并拟合模型。</p></div>
+ <div><h3>没有提前知道答案</h3><p>输入只含节假日、星期、季节变化、趋势和历史骑行量。未来一周的实际天气、注册和临时用户的骑行量均未用于预测。这份结果衡量全市总量，不能直接指导单个站点的调度。</p></div>
+</section>
+</main>
+<footer><p>数据来自 <a href="https://www.kaggle.com/datasets/lakshmi25npathi/bike-sharing-dataset">Kaggle Bike Sharing Dataset</a> 的日表。原始数据为 H. Fanaee-T（2013）的 <a href="https://doi.org/10.24432/C5W894">Bike Sharing</a>，由 UCI 发布，按 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 使用。</p>
+<p>公开数据练习　<a href="https://github.com/T0705-314/BikeDemandLab/blob/main/forecast.py">查看滚动验证代码</a>　<a href="https://t0705-314.github.io/StockModelMatch/report.html">下一篇　新能源股票选模 →</a></p></footer>
+</div>
+<script>
+const data = __PAYLOAD__;
+__SCRIPT__
+</script>
+</body>
+</html>

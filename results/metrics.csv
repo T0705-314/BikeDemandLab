@@ -1,0 +1,4 @@
+model,days,weeks,mae,wape_pct,bias,wins_vs_last_week,p90_abs_error
+last_week,364,52,1107.2967,19.7136,11.7088,0,2495.0
+four_weeks,364,52,941.3942,16.76,-38.5481,35,2029.025
+ridge,364,52,888.4884,15.8181,11.8964,33,1921.601
