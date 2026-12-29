@@ -1,6 +1,6 @@
 # 周一预测未来七天的共享单车需求
 
-[逐周交互报告](https://t0705-314.github.io/BikeDemandLab/)　·　[滚动验证代码](forecast.py)　·　[364 个预测日](results/daily.csv)　·　[验证记录](https://github.com/T0705-314/BikeDemandLab/actions)
+[逐周交互报告](https://t0705-314.github.io/BikeDemandLab/)　·　[滚动验证代码](forecast.py)　·　[364 个预测日](results/daily.csv)　·　[分步 Notebook](analysis.ipynb)　·　[验证记录](https://github.com/T0705-314/BikeDemandLab/actions)
 
 每周排班前，只知道上周日及以前的骑行量。用过去四个星期的同一天做平均，已经是一个很强的基准。加入趋势、季节性、节假日与近期需求后，还能减少多少误差？
 
@@ -26,6 +26,10 @@ WAPE 为绝对误差总和除以实际骑行量总和。P90 是每日绝对误�
 2. **限定输入。** 保留趋势、年周期正余弦项、星期、节假日、上周及近四周的同日值与全周均值。每天只使用预测周开始前的历史，排除未来实测天气和构成总量的两类用户数。
 3. **重新拟合。** 训练样本从 2011 年首个拥有四周历史的周一开始。每个预测周使用此前所有完整周重新标准化、拟合岭回归。惩罚系数固定为 10，截距不受惩罚，负预测截断到 0。
 4. **反向检查。** [测试](tests/test_forecast.py)把某个周一及以后的所有真实骑行量替换为极端值，要求已经发出的七日预测完全不变。另有基准对齐、常数列、零骑行日和完整周检查。
+
+## 分步运行
+
+[analysis.ipynb](analysis.ipynb) 已附本地运行结果和参数练习。可以在 Kaggle 添加文末数据集后运行，也可以在本地先执行 `python source.py`，再用安装了 pandas 和 NumPy 的 Jupyter 打开。
 
 ## 复现
 
